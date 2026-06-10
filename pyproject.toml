@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qg-category-sync-monitor"
+version = "0.1.0"
+description = "Detects QualGent's category-filtered Test Cases view lagging behind the global Test Cases list"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+qg-sync-monitor = "qg_monitor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# qg_monitor.models.TestCase is a dataclass, not a pytest test class --
+# silence the resulting "cannot collect" warning.
+filterwarnings = ["ignore::pytest.PytestCollectionWarning"]
